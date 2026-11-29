@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Os 3 bunkers presidenciais de GTA 6 · VI District</title>
+<meta name="description" content="Guia completo com o mapa de cada local — VI District">
+<style>
+  :root { color-scheme: dark; --pink: #ff3db0; --violet: #b13dff; --bg: #0b0610; --card: #170c22; --muted: #a995bd; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: #ece3f5; font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .cover { width: 100%; border-radius: 16px; display: block; }
+  h1 { font-size: 28px; line-height: 1.15; margin: 18px 0 6px; background: linear-gradient(90deg, var(--pink), var(--violet));
+        -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+  .progress { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 2; font-weight: 700; }
+  .bar { height: 8px; background: #2a1a3a; border-radius: 8px; overflow: hidden; margin-top: 6px; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--violet)); transition: width .3s; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 12px; background: var(--card); border: 1px solid #2c1a40;
+           border-radius: 16px; padding: 14px; margin: 12px 0; }
+  .step h2 { font-size: 19px; margin: 2px 0 4px; }
+  .step p { margin: 4px 0; }
+  .where { color: var(--pink); font-weight: 700; }
+  .step img { width: 100%; border-radius: 12px; margin-top: 10px; display: block; }
+  .check input { display: none; }
+  .check span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--violet);
+                 font-weight: 800; cursor: pointer; }
+  .check input:checked + span { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .check input:checked + span::before { content: "✓"; }
+  .check input:checked + span { font-size: 0; } .check input:checked + span::before { font-size: 20px; }
+  .btn { display: block; text-align: center; padding: 14px; border-radius: 12px; font-weight: 800; color: #fff; text-decoration: none;
+          background: linear-gradient(90deg, var(--pink), var(--violet)); margin: 18px 0 8px; }
+  footer { color: var(--muted); font-size: 13px; margin: 24px 0 40px; }
+  footer a { color: #ff7ccf; }
+</style>
+</head>
+<body>
+<main>
+  <img class="cover" src="capa.jpg" alt="">
+  <h1>Os 3 bunkers presidenciais de GTA 6</h1>
+  <p class="lead">Guia completo com o mapa de cada local. Vá marcando o que já fez — fica salvo no seu celular.</p>
+  <div class="progress"><span id="done">0</span> de 3 feitos<div class="bar"><i id="bar"></i></div></div>
+  
+  <section class="step">
+    <label class="check"><input type="checkbox" data-k="os-3-bunkers-presidenciais-de-gta-6-1"><span>1</span></label>
+    <div>
+      <h2>Friends of Freedom Memorial</h2>
+      <p class="where">📍 Downtown</p>
+      <p>Fale com Jose Bermudez no memorial e siga suas instruções para chegar ao apartamento em Little Cuba e ouvir a gravação.</p>
+      <img loading="lazy" src="mapa_01.jpg" alt="Mapa: Friends of Freedom Memorial">
+    </div>
+  </section>
+  <section class="step">
+    <label class="check"><input type="checkbox" data-k="os-3-bunkers-presidenciais-de-gta-6-2"><span>2</span></label>
+    <div>
+      <h2>Sharktooth Island Bunker</h2>
+      <p class="where">📍 Little Hardin Island</p>
+      <p>Digite 010317 na porta. Restaure a energia e ouça as gravações para encontrar a dica do próximo bunker.</p>
+      <img loading="lazy" src="mapa_02.jpg" alt="Mapa: Sharktooth Island Bunker">
+    </div>
+  </section>
+  <section class="step">
+    <label class="check"><input type="checkbox" data-k="os-3-bunkers-presidenciais-de-gta-6-3"><span>3</span></label>
+    <div>
+      <h2>Big Pine Bunker</h2>
+      <p class="where">📍 Big Pine</p>
+      <p>A entrada abre com o código da foto no teclado da árvore: 085355.</p>
+      <img loading="lazy" src="mapa_03.jpg" alt="Mapa: Big Pine Bunker">
+    </div>
+  </section>
+  <a class="btn" href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">Abrir o mapa interativo completo ↗</a>
+  <a class="btn" href="https://www.instagram.com/vidistrict.ofc/" target="_blank" rel="noopener">Siga a VI District para mais guias</a>
+  <footer>
+    Localizações: GTAVIMap (jeanropke.github.io/GTAVIMap)<br>
+    Imagens: Rockstar Games / VI District. Página de fãs, sem vínculo com a Rockstar Games.
+    <a href="https://vidistrictofc.github.io/privacy.html">Privacidade</a>
+  </footer>
+</main>
+<script>
+  const boxes = [...document.querySelectorAll("input[data-k]")];
+  function upd() {
+    const n = boxes.filter(b => b.checked).length;
+    document.getElementById("done").textContent = n;
+    document.getElementById("bar").style.width = (100 * n / Math.max(1, boxes.length)) + "%";
+  }
+  boxes.forEach(b => {
+    try { b.checked = localStorage.getItem(b.dataset.k) === "1"; } catch (e) {}
+    b.addEventListener("change", () => { try { localStorage.setItem(b.dataset.k, b.checked ? "1" : "0"); } catch (e) {} upd(); });
+  });
+  upd();
+</script>
+</body>
+</html>
